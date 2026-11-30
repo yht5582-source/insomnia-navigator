@@ -6,7 +6,87 @@
 .quizbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;position:sticky;top:70px;background:white;z-index:5;border-bottom:1px solid var(--line);padding:4px 0}.quizbar .chips{margin:8px 0}.quizscore{font-size:14px;color:var(--muted);flex:1}.quizscore strong{font-size:20px;color:var(--navy)}.quizlist{list-style:none;padding:0;margin:20px 0}.quizq{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 16px;scroll-margin-top:140px}.quizq.right{border-color:#8cc9c2}.quizq.wrong{border-color:#e0a9ad}.qhead{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.level{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}.level-基礎{background:var(--teal-light);color:#124f50}.level-進階{background:#e8eef8;color:#1f4777}.level-高階{background:#fbeee2;color:#7a4511}.qtext{font-weight:650;margin:10px 0 12px}.qopts{display:grid;gap:8px}.qopt{text-align:left;display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px}.qopt b{flex:none;width:24px;height:24px;display:inline-grid;place-items:center;border-radius:50%;background:#e0e6ec;font-size:13px}.qopt:disabled{opacity:1;cursor:default}.qopt.correct{background:#e3f4f1;border-color:var(--teal)}.qopt.correct b{background:var(--teal);color:white}.qopt.incorrect{background:#fdeeee;border-color:var(--red)}.qopt.incorrect b{background:var(--red);color:white}.qexplain{margin-top:14px;padding:12px 16px;background:var(--light);border-radius:8px;font-size:14px}.qexplain p{margin:6px 0 0}
 .mapbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:16px 0}.mapsearch{flex:1;min-width:220px}.mapsearch input{margin-top:5px}.mapbar .check{border:0;padding:9px 0}.mindmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}.mapcenter{grid-column:1/-1;justify-self:center;text-align:center;background:var(--navy);color:white;border-radius:999px;padding:14px 40px;position:relative}.mapcenter span{display:block;font-size:22px;font-weight:750}.mapcenter small{opacity:.8}.mapbranch{border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:var(--radius);padding:14px 16px;background:white;transition:opacity .2s}.mapbranch.dim{opacity:.3}.mapbranch h2{font-size:17px;display:flex;gap:8px;align-items:center}.mapbranch h2 span{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;color:white;background:var(--teal)}.mapbranch ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.mapbranch li{margin:5px 0}.mapbranch li.hit{background:#fff3c4;border-radius:4px}.tone-red{border-top-color:var(--red)}.tone-red h2 span{background:var(--red)}.tone-amber{border-top-color:#c88e35}.tone-amber h2 span{background:#b07a26}.tone-blue{border-top-color:#3f6fa6}.tone-blue h2 span{background:#3f6fa6}.leafhide{font-size:13px;padding:2px 10px;border-style:dashed;color:var(--muted)}
 @media(max-width:1100px){.mindmap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.mindmap{grid-template-columns:1fr}.quizbar{top:115px}.qopt{font-size:14px}}@media print{.quizbar,.mapbar{display:none}}
-</style></head><body>
+</style><style>
+/* print-hierarchy:start */
+@media print {
+  :root {
+    --paper-ink: #17232e;
+    --paper-muted: #3a4755;
+    --paper-rule: #718190;
+    --paper-accent: #1c4861;
+    --paper-warning: #742c24;
+    --paper-fill: #eff4f7;
+  }
+  :where(main, article, section, .card, .panel, .printreport) :is(h2, h3):not(:where(.mm *, .mind *, .mindmap *, .map-node *, .quiz-card *, .q-card *)),
+  :is(.section-title, .sectiontitle, .report-section-title, .paper-section-title) {
+    color: var(--paper-ink);
+    line-height: 1.3;
+    break-after: avoid;
+    page-break-after: avoid;
+    border-bottom: 1pt solid var(--paper-rule);
+    padding-block-end: 0.24em;
+  }
+  :is(h1, h4, summary, caption) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading, .paper-title) {
+    color: var(--paper-ink);
+    border-top: 3pt solid var(--paper-accent);
+    border-bottom: 0.75pt solid var(--paper-rule);
+    padding-block: 0.45em;
+    margin-block-end: 0.65em;
+    break-inside: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading) h1 {
+    color: var(--paper-ink);
+    line-height: 1.21;
+    margin: 0 0 0.28em;
+  }
+  :is(.print-header, .print-head, .print-heading) p { margin: 0; color: var(--paper-muted); }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) {
+    border: 0.75pt solid var(--paper-rule);
+    border-block-start: 2pt solid var(--paper-accent);
+    background: var(--paper-fill);
+    color: var(--paper-ink);
+  }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) :is(b, strong, .value, .score-num, .kpi-value) {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.verdict, .result-head, .result-header, .result-top, .mi-verdict, .paper-decision) {
+    color: var(--paper-ink);
+    border-inline-start: 3pt solid var(--paper-accent);
+    padding-inline-start: 0.65em;
+    break-after: avoid;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert, .alert-box, .alert-danger, .alert-warning, .paper-warning) {
+    border-inline-start: 3pt solid var(--paper-warning);
+    padding-inline-start: 0.65em;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert-danger, .paper-warning) :is(h2,h3,h4,strong,b) {
+    color: var(--paper-warning);
+  }
+  :is(.paper-title,.paper-section-title,.paper-decision,.paper-key,.paper-warning,.paper-meta,.paper-line) { display: block; }
+  .paper-title { font-size: 17pt; font-weight: 750; }
+  .paper-section-title { font-weight: 750; margin-block: 0.38em 0.12em; }
+  :is(.paper-key,.paper-warning,.paper-decision) { padding-block: 0.18em; margin-block: 0.2em; }
+  .paper-decision { font-weight: 750; }
+  .paper-meta { color: var(--paper-muted); }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(thead, tfoot) { break-inside: avoid; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead { display: table-header-group; }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(th,td) { vertical-align: top; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead th {
+    color: var(--paper-ink);
+    border-block-end: 1pt solid var(--paper-rule);
+    font-weight: 750;
+  }
+  :is(main, article, section, .printreport) :is(p,li,pre) { orphans: 2; widows: 2; }
+
+}
+/* print-hierarchy:end */
+</style>
+</head><body>
 <header><a class="brand" href="#assessment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.8 8.8 0 0 1 8.8 4 9 9 0 1 0 20 15.2Z"/></svg>慢性失眠臨床導航</a><div class="headactions"><button type="button" id="casesBtn" class="headbtn">示範病例</button><button class="textbutton" data-nav="sources">指引與依據</button></div></header>
 <div class="shell"><aside class="sidebar"><nav aria-label="主要流程"><button data-nav="assessment"><span>1</span>初診評估</button><button data-nav="plan"><span>2</span>診斷與治療</button><button data-nav="diary"><span>3</span>睡眠日誌</button><button data-nav="followup"><span>4</span>追蹤評估</button><button data-nav="cases"><span>5</span>病例示範</button><button data-nav="quiz"><span>6</span>測驗</button><button data-nav="mindmap"><span>7</span>心智圖</button></nav><div class="sidefoot">成人臨床決策輔助<br>版本 1.3.1 · 2026/11/13<br><button data-nav="data" class="textbutton">資料保存與匯出</button></div></aside>
 <main id="main" tabindex="-1"><div id="toast" role="status" aria-live="polite"></div><div id="caseBanner"></div>
